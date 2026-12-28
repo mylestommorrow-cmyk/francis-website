@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+
+  --color-sand: #F5F1EB;
+  --color-sand-deep: #EAE3D8;
+  --color-paper: #FAF8F4;
+  --color-navy: #303643;
+  --color-navy-deep: #1F242E;
+  --color-navy-soft: #434B5C;
+  --color-arka-orange: #F89417;
+  --color-arka-orange-dark: #DF7F08;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F1EB;
+    color: #303643;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F89417;
+    outline-offset: 3px;
+  }
+}
+
+/* Architectural material grain utilities (pure CSS + SVG data URI, instant mobile load) */
+.texture-stone {
+  background-color: #CFC8BC;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 25%, rgba(255, 252, 245, 0.35), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 75%, rgba(48, 54, 67, 0.22), transparent 65%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(48, 54, 67, 0.04) 0px,
+      rgba(48, 54, 67, 0.04) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(155deg, #D9D2C6 0%, #BEB6A8 48%, #ACA394 100%);
+}
+
+.texture-timber {
+  background-color: #8C6444;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(46, 26, 14, 0.16) 0px,
+      rgba(46, 26, 14, 0.03) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(255, 214, 175, 0.09) 9px,
+      rgba(255, 214, 175, 0.03) 12px,
+      transparent 12px,
+      transparent 23px
+    ),
+    repeating-linear-gradient(
+      89.2deg,
+      rgba(36, 20, 10, 0.11) 0px,
+      transparent 4px,
+      transparent 48px
+    ),
+    linear-gradient(115deg, #A37652 0%, #7F583B 52%, #63422B 100%);
+}
+
+.texture-concrete {
+  background-color: #9DA1A6;
+  background-image:
+    linear-gradient(to bottom, transparent 49.4%, rgba(48, 54, 67, 0.18) 49.7%, rgba(255, 255, 255, 0.14) 50.2%, transparent 50.6%),
+    linear-gradient(to right, transparent 33.1%, rgba(48, 54, 67, 0.15) 33.3%, transparent 33.6%, transparent 66.4%, rgba(48, 54, 67, 0.15) 66.6%, transparent 66.9%),
+    radial-gradient(circle at 16.5% 24.5%, rgba(35, 39, 46, 0.45) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 50% 24.5%, rgba(35, 39, 46, 0.45) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 83.5% 24.5%, rgba(35, 39, 46, 0.45) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 16.5% 74.5%, rgba(35, 39, 46, 0.45) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 50% 74.5%, rgba(35, 39, 46, 0.45) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 83.5% 74.5%, rgba(35, 39, 46, 0.45) 0 3px, transparent 3.5px),
+    linear-gradient(160deg, #B4B8BC 0%, #999EA4 55%, #848990 100%);
+}
+
+.texture-glass {
+  background-color: #303643;
+  background-image:
+    linear-gradient(128deg, rgba(245, 241, 235, 0.28) 0%, rgba(245, 241, 235, 0.06) 24%, transparent 32%),
+    linear-gradient(128deg, transparent 48%, rgba(255, 255, 255, 0.14) 55%, transparent 62%),
+    linear-gradient(to right, transparent 49.4%, rgba(20, 24, 32, 0.6) 49.7%, rgba(255, 255, 255, 0.12) 50.3%, transparent 50.6%),
+    linear-gradient(to bottom, transparent 62%, rgba(20, 24, 32, 0.5) 62.3%, transparent 62.8%),
+    linear-gradient(175deg, #4E6075 0%, #374354 50%, #232A36 100%);
+}
+
+/* Living Site Background — lightweight compositor-only SVG animations */
+@keyframes arka-crane-sweep-a {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes arka-crane-sweep-b {
+  0%, 100% { transform: rotate(3.5deg); }
+  50% { transform: rotate(-4.5deg); }
+}
+
+@keyframes arka-hoist-beam {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(26px); }
+}
+
+@keyframes arka-hoist-beam-slow {
+  0%, 100% { transform: translateY(20px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes arka-excavator-boom {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(-16deg); }
+  75% { transform: rotate(6deg); }
+}
+
+@keyframes arka-excavator-stick {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(22deg); }
+  75% { transform: rotate(-8deg); }
+}
+
+@keyframes arka-truck-drive-ltr {
+  0% { transform: translateX(-180px); }
+  100% { transform: translateX(1580px); }
+}
+
+@keyframes arka-truck-drive-rtl {
+  0% { transform: translateX(1580px); }
+  100% { transform: translateX(-180px); }
+}
+
+@keyframes arka-drum-spin {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1.5px); }
+}
+
+@keyframes arka-worker-walk {
+  0% { transform: translateX(0px); }
+  50% { transform: translateX(68px); }
+  100% { transform: translateX(0px); }
+}
+
+@keyframes arka-worker-walk-alt {
+  0% { transform: translateX(52px); }
+  50% { transform: translateX(-18px); }
+  100% { transform: translateX(52px); }
+}
+
+@keyframes arka-weld-spark {
+  0%, 100% { opacity: 0.1; transform: scale(0.75); }
+  14% { opacity: 0.95; transform: scale(1.25); }
+  22% { opacity: 0.25; transform: scale(0.9); }
+  36% { opacity: 0.85; transform: scale(1.15); }
+  48%, 78% { opacity: 0.08; transform: scale(0.7); }
+  88% { opacity: 0.9; transform: scale(1.2); }
+}
+
+@keyframes arka-spark-fly {
+  0%, 100% { opacity: 0; transform: translate(0px, 0px); }
+  15% { opacity: 1; transform: translate(4px, -6px); }
+  38% { opacity: 0; transform: translate(11px, 7px); }
+}
+
+.site-crane-a {
+  transform-box: view-box;
+  animation: arka-crane-sweep-a 16s ease-in-out infinite;
+}
+
+.site-crane-b {
+  transform-box: view-box;
+  animation: arka-crane-sweep-b 19s ease-in-out infinite;
+}
+
+.site-hoist-a {
+  animation: arka-hoist-beam 9s ease-in-out infinite;
+}
+
+.site-hoist-b {
+  animation: arka-hoist-beam-slow 12s ease-in-out infinite;
+}
+
+.site-excavator-boom {
+  transform-box: view-box;
+  transform-origin: 12px -18px;
+  animation: arka-excavator-boom 6.8s ease-in-out infinite;
+}
+
+.site-excavator-stick {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+  animation: arka-excavator-stick 6.8s ease-in-out infinite;
+}
+
+.site-truck-ltr {
+  animation: arka-truck-drive-ltr 34s linear infinite;
+}
+
+.site-truck-rtl {
+  animation: arka-truck-drive-rtl 42s linear infinite;
+}
+
+.site-drum-bounce {
+  animation: arka-drum-spin 0.6s ease-in-out infinite;
+}
+
+.site-worker-a {
+  animation: arka-worker-walk 14s ease-in-out infinite;
+}
+
+.site-worker-b {
+  animation: arka-worker-walk-alt 17s ease-in-out infinite;
+}
+
+.site-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arka-weld-spark 3.2s ease-in-out infinite;
+}
+
+.site-spark-fly {
+  animation: arka-spark-fly 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-crane-a,
+  .site-crane-b,
+  .site-hoist-a,
+  .site-hoist-b,
+  .site-excavator-boom,
+  .site-excavator-stick,
+  .site-truck-ltr,
+  .site-truck-rtl,
+  .site-drum-bounce,
+  .site-worker-a,
+  .site-worker-b,
+  .site-spark,
+  .site-spark-fly {
+    animation: none !important;
+  }
+}
